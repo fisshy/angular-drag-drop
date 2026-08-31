@@ -37,9 +37,11 @@ angular.module('dragAndDrop', [])
 
           dndApi.setData(me.ngModel, $elem);
 
-          (e.originalEvent || e).dataTransfer.effectAllowed = 'move';
-
-          (e.originalEvent || e).dataTransfer.setData( 'text', 'test' );
+          var dataTransfer = (e.originalEvent || e).dataTransfer;
+          if(dataTransfer) {
+            dataTransfer.effectAllowed = 'move';
+            dataTransfer.setData( 'text', 'test' );
+          }
 
           if(angular.isFunction(me.start)) {
             $scope.$apply(function() {
